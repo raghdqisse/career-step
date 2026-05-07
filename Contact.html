@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        .error-msg {
+            color: red;
+            font-size: 13px;
+        }
+
+        img {
+            height: 80px;
+        }
+
+        .nav-custom {
+            background-color: #003366;
+        }
+
+        .nav-custom .navbar-brand,
+        .nav-custom .nav-link {
+            color: #ffffff;
+        }
+
+        .nav-custom .nav-link:hover,
+        .nav-custom .nav-link:focus {
+            color: #ffc107;
+        }
+
+        .nav-custom .nav-link.active {
+            color: #ffc107;
+            font-weight: 700;
+        }
+    </style>
+</head>
+
+<body style="font-family: Arial, sans-serif; background-color: #f9f9f9;">
+
+    <nav class="navbar navbar-expand-lg nav-custom sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="Home.html">Career Step</a>
+
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto gap-lg-1">
+                    <li class="nav-item"><a class="nav-link" href="Home.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="AboutUS.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="CvPre.html">CV & Interview Tips</a></li>
+                    <li class="nav-item"><a class="nav-link" href="SelfAssessmeent.html">Self Assessment</a></li>
+                    <li class="nav-item"><a class="nav-link" href="SuccessStories.html">Success Stories</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Activities.html">Activities</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="Contact.html">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link" href="SkillEvaluation.html">Skill Evaluation</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <h2 class="text-primary text-center">Contact Us</h2>
+
+        <div class="row text-center my-4">
+            <div class="col-md-3">
+                <div class="card p-3">
+                    <img src="images/emailT.png" class="mx-auto d-block" alt="Email">
+                    <p>Email: students@gmail.com</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card p-3">
+                    <img src="images/phoneeeee.png" class="mx-auto d-block" alt="Phone">
+                    <p>Phone: 0779030362</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card p-3">
+                    <img src="images/Locationnnn.png" class="mx-auto d-block" alt="Location">
+                    <p><a href="https://maps.app.goo.gl/X7FXdCWeEMdZ8HmC7" target="_blank">Open Location</a></p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card p-3">
+                    <img src="images/Instagrammmmmmm.png" class="mx-auto d-block" alt="Instagram">
+                    <p><a href="https://www.instagram.com/aspujordan" target="_blank">Instagram</a></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card p-4 shadow-sm">
+            <h4 class="mb-3">Your Information</h4>
+            <form>
+                <div class="mb-3">
+                    <input type="text" class="form-control" placeholder="First Name">
+                </div>
+                <div class="mb-3">
+                    <input type="text" class="form-control" placeholder="Last Name">
+                </div>
+                <div class="mb-3">
+                    <input type="email" class="form-control" placeholder="Email">
+                </div>
+                <div class="mb-3">
+                    <textarea class="form-control" rows="4" placeholder="Message"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Send</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="copyright mt-4">
+        <p>&copy; 2025 Students</p>
+    </div>
+
+    <script>
+        function isValidEmail(email) {
+            if (!email.includes("@")) return false;
+            const parts = email.split("@");
+            if (parts.length !== 2) return false;
+            const domain = parts[1];
+            if (!domain.includes(".")) return false;
+            return true;
+        }
+
+        function validateContactForm(event) {
+            event.preventDefault();
+            const firstName = document.querySelector('input[placeholder="First Name"]');
+            const lastName = document.querySelector('input[placeholder="Last Name"]');
+            const email = document.querySelector('input[placeholder="Email"]');
+            const message = document.querySelector('textarea[placeholder="Message"]');
+
+            document.querySelectorAll('.error-msg').forEach(el => el.remove());
+
+            let valid = true;
+
+            function showError(input, message) {
+                const error = document.createElement('div');
+                error.className = 'error-msg';
+                error.textContent = message;
+                input.parentNode.insertBefore(error, input.nextSibling);
+            }
+
+            if (firstName.value.trim() === "") {
+                showError(firstName, "First name is required");
+                valid = false;
+            }
+            if (lastName.value.trim() === "") {
+                showError(lastName, "Last name is required");
+                valid = false;
+            }
+            if (email.value.trim() === "") {
+                showError(email, "Email is required");
+                valid = false;
+            } else if (!isValidEmail(email.value.trim())) {
+                showError(email, "Invalid email format");
+                valid = false;
+            }
+            if (message.value.trim() === "") {
+                showError(message, "Message is required");
+                valid = false;
+            }
+
+            if (valid) {
+                alert("Message sent successfully!");
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const form = document.querySelector(".contact-form form") || document.querySelector("form");
+            form.addEventListener("submit", validateContactForm);
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

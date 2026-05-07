@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Self Assessment</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <style>
+    h2 { color: rgb(0, 51, 102); text-align: center; }
+    p { text-align: center; }
+    #bold { font-weight: bold; margin-top: 40px; }
+
+    .career-card {
+      border: 2px solid rgb(0, 51, 102);
+      border-radius: 8px;
+      background-color: white;
+      text-align: center;
+      padding: 20px;
+      transition: transform 0.2s;
+    }
+    .career-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 8px rgba(0, 51, 102, 0.3);
+    }
+    .career-card img {
+      width: 100px;
+      margin-bottom: 10px;
+    }
+
+    .nav-custom { background-color: #003366; }
+    .nav-custom .navbar-brand,
+    .nav-custom .nav-link { color: #ffffff; }
+    .nav-custom .nav-link:hover,
+    .nav-custom .nav-link:focus { color: #ffc107; }
+    .nav-custom .nav-link.active { color: #ffc107; font-weight: 700; }
+
+    footer {
+      margin-top: 60px;
+      background-color: rgb(0, 51, 102);
+      color: white;
+      text-align: center;
+      padding: 10px;
+    }
+  </style>
+</head>
+
+<body style="font-family: Arial, sans-serif; background-color: #f9f9f9;">
+
+  <nav class="navbar navbar-expand-lg nav-custom sticky-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="Home.html">Career Step</a>
+
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+              aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="Home.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="AboutUS.html">About Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="CvPre.html">CV & Interview Tips</a></li>
+          <li class="nav-item"><a class="nav-link active" href="SelfAssessmeent.html">Self Assessment</a></li>
+          <li class="nav-item"><a class="nav-link" href="SuccessStories.html">Success Stories</a></li>
+          <li class="nav-item"><a class="nav-link" href="Activities.html">Activities</a></li>
+          <li class="nav-item"><a class="nav-link" href="Contact.html">Contact</a></li>
+          <li class="nav-item"><a class="nav-link" href="SkillEvaluation.html">Skill Evaluation</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container my-5">
+    <h2 class="fw-bold">Self Assessment</h2>
+    <p class="fs-5">Identify your strengths and interests so you can make a career choice that's right for you.</p>
+    <hr>
+    <p id="bold" class="fs-5">Which career path aligns best with your interests and strengths?</p>
+
+    <div class="row justify-content-center g-4 mt-2">
+      <div class="col-12 col-md-4 col-lg-3">
+        <div class="career-card h-100">
+          <img src="images/laptop-logo.png" alt="IT Logo">
+          <p class="mb-3 fw-semibold">Information Technology</p>
+          <a class="btn btn-primary" href="IT-SA.html">Explore</a>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-4 col-lg-3">
+        <div class="career-card h-100">
+          <img src="images/engineering-logo.png" alt="Engineering Logo">
+          <p class="mb-3 fw-semibold">Engineering</p>
+          <a class="btn btn-primary" href="Engineer-SA.html">Explore</a>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-4 col-lg-3">
+        <div class="career-card h-100">
+          <img src="images/business-logo.png" alt="Business Logo">
+          <p class="mb-3 fw-semibold">Business</p>
+          <a class="btn btn-primary" href="Business-SA.html">Explore</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p class="mb-0">&copy; 2025 Students</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
